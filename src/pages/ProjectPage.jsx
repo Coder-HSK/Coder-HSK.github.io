@@ -171,6 +171,36 @@ function DiskCase() {
   )
 }
 
+function IslandCase() {
+  return (
+    <>
+      <div className="case-meta"><span>December 2026</span><span>Personal experiment</span><span>$0 additional development cost</span><span>v0.8.3 · Obsidian</span></div>
+      <section className="case-text-grid">
+        <h2>Could I build it<br />just for fun?</h2>
+        <div>
+          <p>I came across NotchPixel, a paid Windows desktop utility, and wondered how far I could get by building an independent version with AI. I was curious about the process, not interested in selling a clone or bypassing a paid product.</p>
+          <p>ISLAND grew from that question into a portable Windows utility with a music panel, synchronized lyrics, clipboard history, an application deck and nine quick tools. Its visual identity, Obsidian, adapts to the colors of the currently playing Spotify artwork.</p>
+        </div>
+      </section>
+      <section className="case-text-grid">
+        <h2>Prompt.<br />Test. Refine.</h2>
+        <div>
+          <p>AI assisted with implementation and debugging. My role was to define the behavior, test builds on my laptop, report bugs, refine the interface and decide which tradeoffs were worth making. I learned that effective prompts need specific requirements, reproducible examples and clear acceptance criteria.</p>
+          <p>Along the way, I developed a better understanding of Go, PowerShell, Win32, GDI rendering and Windows media integration. Fixing media-session selection and the difference between a window’s total width and its usable content width made those concepts tangible.</p>
+        </div>
+      </section>
+      <section className="case-text-grid">
+        <h2>Knowing when<br />to stop.</h2>
+        <div>
+          <p>Experiments with Liquid Glass exposed the limitations of the original rendering architecture. Blur and optical refraction were not reliable on my machine, so I kept the working Obsidian build rather than compromise it for a visual effect.</p>
+          <p>The stable source passed 61 portable automated tests with race detection and cross-compiled for Windows x64. I tested the desktop experience iteratively; a complete independent Windows GUI and security audit has not been performed.</p>
+          <p><strong>Status:</strong> Personal-use project. Source code and executable are shared selectively. ISLAND is independently implemented and is not affiliated with NotchPixel or Spotify.</p>
+        </div>
+      </section>
+    </>
+  )
+}
+
 function PortfolioCase() {
   return (
     <div className="before-after">
@@ -182,7 +212,7 @@ function PortfolioCase() {
 
 export default function ProjectPage({ slug }) {
   const project = projects.find((item) => item.slug === slug) || projects[0]
-  const content = { campfire: <CampfireCase />, 'python-games': <GamesCase />, 'first-ece-projects': <ECECase />, diskmetrics: <DiskCase />, 'robotics-site': <PortfolioCase /> }[project.slug]
+  const content = { campfire: <CampfireCase />, 'python-games': <GamesCase />, 'first-ece-projects': <ECECase />, diskmetrics: <DiskCase />, 'robotics-site': <PortfolioCase />, island: <IslandCase /> }[project.slug]
 
   return (
     <>
