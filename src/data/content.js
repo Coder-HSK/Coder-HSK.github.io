@@ -44,6 +44,15 @@ export const projects = [
     tags: ['HTML', 'CSS', 'GitHub Pages'],
     accent: 'blue',
   },
+  {
+    slug: 'island',
+    number: '06',
+    title: 'ISLAND',
+    kicker: 'What if I built it myself—with AI?',
+    summary: 'A curiosity-driven experiment in building a personal Windows desktop notch with AI, iterative testing, and an independent visual identity.',
+    tags: ['Go', 'Win32', 'PowerShell', 'AI-assisted'],
+    accent: 'ice',
+  },
 ]
 
 export const games = [
